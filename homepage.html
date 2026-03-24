@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craft - Professional Website Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Color Theme - Matching Index Page */
+        :root {
+            --bg: #0d0d0f;
+            --surface: #131316;
+            --panel: #18181c;
+            --border: rgba(255,255,255,.07);
+            --border-hi: rgba(255,255,255,.16);
+            --text: #f0eee9;
+            --muted: rgba(240,238,233,.42);
+            --accent: #ff5f3c;
+            --accent2: #ffc44d;
+            --accent3: #5cf0b2;
+            --glow: rgba(255,95,60,.2);
+            --card-bg: #1c1c21;
+            --input-bg: #111113;
+            --shadow: rgba(0,0,0,.5);
+        }
+
+        [data-theme="light"] {
+            --bg: #f4f4f7;
+            --surface: #ffffff;
+            --panel: #f0f0f4;
+            --border: rgba(0,0,0,.09);
+            --border-hi: rgba(0,0,0,.18);
+            --text: #141416;
+            --muted: rgba(20,20,22,.45);
+            --accent: #ff5f3c;
+            --accent2: #d4860a;
+            --accent3: #0a8f60;
+            --glow: rgba(255,95,60,.18);
+            --card-bg: #ffffff;
+            --input-bg: #f8f8fb;
+            --shadow: rgba(0,0,0,.12);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: var(--surface);
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo::before {
+            content: '✦';
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 2px 10px var(--glow);
+            transition: transform 0.2s;
+        }
+
+        .logo:hover::before {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .theme-toggle {
+            width: 36px;
+            height: 36px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hi);
+            transform: scale(1.08);
+        }
+
+        .theme-icon-light, .theme-icon-dark {
+            position: absolute;
+            transition: opacity 0.25s;
+        }
+
+        [data-theme="dark"] .theme-icon-light { opacity: 0; }
+        [data-theme="light"] .theme-icon-dark { opacity: 0; }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--glow);
+        }
+
+        .cta-button:hover {
+            background: #ff7254;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--glow);
+        }
+
+        .btn-primary:hover {
+            background: #ff7254;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 20px;
+            background: var(--bg);
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .features h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+
+        .features p {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px var(--shadow);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 20px;
+            background: var(--surface);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--panel);
+            color: var(--text);
+            text-align: center;
+            padding: 80px 20px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cta h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 500px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 60px 20px 40px;
+            background: var(--surface);
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-section p {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--panel);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Tutorial Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 0;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 24px 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: var(--panel);
+            color: var(--text);
+        }
+
+        .tutorial-steps {
+            padding: 0 24px;
+        }
+
+        .step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .step-image {
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-family: 'DM Sans', monospace;
+        }
+
+        .modal-footer {
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .modal-footer .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-footer .btn-primary:hover {
+            background: #ff7254;
+            transform: translateY(-1px);
+        }
+
+        /* ═══════════════════════════════════════════════════════════ */
+        /* TUTORIAL STEPS STYLING */
+        /* ═══════════════════════════════════════════════════════════ */
+
+        .tutorial-container {
+            padding: 0 24px 24px;
+            min-height: 400px;
+        }
+
+        .tutorial-step {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .tutorial-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), #ff7254);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(255, 95, 60, 0.3);
+        }
+
+        .step-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .step-visual {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mockup-builder {
+            width: 100%;
+            height: 200px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 16px;
+            position: relative;
+        }
+
+        .mockup-sidebar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .sidebar-header {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            padding: 6px 8px;
+            text-transform: uppercase;
+        }
+
+        .component-item {
+            padding: 8px 12px;
+            background: var(--input-bg);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .component-item:hover,
+        .component-item.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .component-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+
+        .arrow-right,
+        .drag-arrow,
+        .click-arrow {
+            position: absolute;
+            font-size: 20px;
+            font-weight: bold;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .arrow-right {
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            margin-right: 8px;
+        }
+
+        .drag-arrow {
+            top: -20px;
+            right: 20%;
+        }
+
+        .click-arrow {
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: translateX(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(5px);
+            }
+        }
+
+        .mockup-canvas {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+        }
+
+        .canvas-placeholder {
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        .canvas-text {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .dropped-component {
+            width: 100%;
+            text-align: center;
+            padding: 16px;
+            background: var(--input-bg);
+            border-radius: 6px;
+            border: 2px dashed var(--accent);
+        }
+
+        .component-preview {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .drop-zone {
+            font-size: 11px;
+            color: var(--muted);
+            padding: 8px;
+            border: 1px dashed var(--border);
+            border-radius: 4px;
+            background: rgba(255, 95, 60, 0.02);
+        }
+
+        .component-editing {
+            width: 100%;
+        }
+
+        .edit-panel {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .edit-field {
+            margin-bottom: 12px;
+        }
+
+        .edit-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .edit-field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .edit-field input {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--panel);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .color-picker {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .device-switcher {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            justify-content: center;
+        }
+
+        .device-btn {
+            padding: 6px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .device-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .mobile-preview {
+            display: flex;
+            justify-content: center;
+            padding: 20px !important;
+        }
+
+        .mobile-frame {
+            width: 120px;
+            height: 200px;
+            background: var(--panel);
+            border: 3px solid var(--border);
+            border-radius: 12px;
+            padding: 8px;
+            overflow: hidden;
+        }
+
+        .mobile-content {
+            width: 100%;
+            height: 100%;
+            background: var(--input-bg);
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .mobile-hero,
+        .mobile-nav {
+            padding: 6px;
+            background: var(--panel);
+            border-radius: 4px;
+            font-size: 10px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .top-toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+
+        .toolbar-btn {
+            padding: 8px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .publish-modal {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .platform-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .platform-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .arrow-point {
+            font-size: 10px;
+            opacity: 0.7;
+        }
+
+        .step-description {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(255, 95, 60, 0.06);
+            border-left: 3px solid var(--accent);
+            border-radius: 6px;
+        }
+
+        .step-description p {
+            margin: 0;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Tutorial Navigation */
+        .tutorial-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+            gap: 16px;
+        }
+
+        .nav-btn {
+            padding: 10px 16px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .step-indicators {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .indicator:hover {
+            background: var(--muted);
+            transform: scale(1.2);
+        }
+
+        .indicator.active {
+            background: var(--accent);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            padding: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background: #ff7254;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Craft</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeiXjdPZvy3Ge4uYNUdVShYLBioOV3GKIO2SEP8_YRJr4E27w/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Contact</a>
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                    <span class="theme-icon-dark">🌙</span>
+                    <span class="theme-icon-light">☀️</span>
+                </button>
+                <a href="index.html" class="cta-button">Try Builder</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge fade-in-up"> Professional Website Builder</div>
+            <h1 class="fade-in-up">Build Stunning Websites<br><span style="color: #ff6b6b;">in Minutes</span></h1>
+            <p class="fade-in-up">Create professional, responsive websites with our intuitive drag-and-drop builder. No coding required.</p>
+            <div class="hero-buttons fade-in-up">
+                <a href="index.html" class="btn-primary">Start Building Free</a>
+                <button onclick="openTutorial()" class="btn-secondary">Watch Demo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features scroll-reveal">
+        <div class="features-container">
+            <div class="features-header">
+                <h2>Why Choose Craft?</h2>
+                <p>Build modern websites quickly with a minimal, no-code approach.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Fast Setup</h3>
+                    <p>Templates and blocks ready in seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Ready</h3>
+                    <p>Auto-responsive layouts for all screens.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Clean Design</h3>
+                    <p>Sleek visuals that match your brand instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats scroll-reveal">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Websites Built</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta scroll-reveal">
+        <h2>Ready to Build Your Website?</h2>
+        <p>Join thousands of creators who have already built their perfect website with Craft.</p>
+        <div class="cta-buttons">
+            <a href="index.html" class="btn-primary">Get Started Free</a>
+            <a href="#contact" class="btn-secondary">Contact Sales</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Craft</h3>
+                    <p>The easiest way to build professional websites. No coding required.</p>
+                    <div class="footer-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">💼</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#templates">Templates</a>
+                    <a href="#integrations">Integrations</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <a href="#about">About</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#careers">Careers</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <a href="#help">Help Center</a>
+                    <a href="#docs">Documentation</a>
+                    <a href="#community">Community</a>
+                    <a href="#status">Status</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Craft Inc. All rights reserved. Made with ❤️ for creators.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorialModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content tutorial-modal">
+            <div class="modal-header">
+                <h2>🚀 Quick Start Tutorial</h2>
+                <button class="close-btn" onclick="closeTutorial()">×</button>
+            </div>
+
+            <!-- Tutorial Steps Container -->
+            <div class="tutorial-container">
+                <!-- Step 1: Choose Components -->
+                <div class="tutorial-step active" data-step="1">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h3>Choose Components from Sidebar</h3>
+                    </div>
+                    <div class="step-visual">
+                        <div class="mockup-builder">
+                            <div class="mockup-sidebar">
+                                <div class="sidebar-header">Components</div>
+                                <div class="component-item active">🧭 Navigation</div>
+                                <div class="component-item">🚀 Hero</div>
+                                <div class="component-item">⚡ Features</div>
+                                <div class="component-item">💬 Testimonials</div>
+                                <div class="arrow-right">➡️</div>
+                            </div>
+                            <div class="mockup-canvas">
+                                <div class="canvas-placeholder">
+                                    <div class="canvas-text">Drop components here</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-description">
+                        <p>Select from pre-built components like navigation bars, hero sections, features, and testimonials from the left sidebar.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Drag & Drop -->
+                <div class="tutorial-step" data-step="2">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h3>Drag & Drop onto Canvas</h3>
+                    </div>
+                    <div class="step-visual">
+                        <div class="mockup-builder">
+                            <div class="mockup-sidebar">
+                                <div class="sidebar-header">Components</div>
+                                <div class="component-item">🧭 Navigation</div>
+                                <div class="component-item dragging">🚀 Hero</div>
+                                <div class="drag-arrow">↗️</div>
+                            </div>
+                            <div class="mockup-canvas">
+                                <div class="dropped-component">
+                                    <div class="component-preview">🚀 Hero Section</div>
+                                    <div class="drop-zone">Drop here</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-description">
+                        <p>Simply drag any component from the sidebar and drop it onto your canvas. The component will appear instantly.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Customize -->
+                <div class="tutorial-step" data-step="3">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h3>Click to Edit & Customize</h3>
+                    </div>
+                    <div class="step-visual">
+                        <div class="mockup-builder">
+                            <div class="mockup-sidebar">
+                                <div class="sidebar-header">Components</div>
+                                <div class="component-item">🧭 Navigation</div>
+                            </div>
+                            <div class="mockup-canvas">
+                                <div class="component-editing">
+                                    <div class="edit-panel">
+                                        <div class="edit-field">
+                                            <label>Title:</label>
+                                            <input value="Welcome to Craft" readonly>
+                                        </div>
+                                        <div class="edit-field">
+                                            <label>Color:</label>
+                                            <div class="color-picker">🎨</div>
+                                        </div>
+                                    </div>
+                                    <div class="click-arrow">👆</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-description">
+                        <p>Click on any element to edit text, change colors, adjust spacing, and customize every detail to match your brand.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4: Device Preview -->
+                <div class="tutorial-step" data-step="4">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <h3>Preview on All Devices</h3>
+                    </div>
+                    <div class="step-visual">
+                        <div class="mockup-builder">
+                            <div class="device-switcher">
+                                <button class="device-btn">📱</button>
+                                <button class="device-btn active">💻</button>
+                                <button class="device-btn">🖥️</button>
+                            </div>
+                            <div class="mockup-canvas mobile-preview">
+                                <div class="mobile-frame">
+                                    <div class="mobile-content">
+                                        <div class="mobile-hero">🚀 Hero</div>
+                                        <div class="mobile-nav">🧭 Nav</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-description">
+                        <p>Use the device switcher in the top bar to preview how your site looks on mobile, tablet, and desktop.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5: Publish -->
+                <div class="tutorial-step" data-step="5">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <h3>Publish Your Website</h3>
+                    </div>
+                    <div class="step-visual">
+                        <div class="mockup-builder">
+                            <div class="top-toolbar">
+                                <div class="toolbar-btn">👁️ Preview</div>
+                                <div class="toolbar-btn">📤 Export</div>
+                                <div class="toolbar-btn active">🚀 Publish</div>
+                            </div>
+                            <div class="mockup-canvas">
+                                <div class="publish-modal">
+                                    <div class="platform-option">
+                                        <div class="platform-icon">N</div>
+                                        <span>Netlify</span>
+                                        <div class="arrow-point">👈 Drag file here</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-description">
+                        <p>Click Publish to deploy your site instantly to Netlify, Vercel, or GitHub Pages. Your website goes live in seconds!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="tutorial-navigation">
+                <button class="nav-btn prev-btn" onclick="prevStep()" disabled>← Previous</button>
+                <div class="step-indicators">
+                    <span class="indicator active" data-step="1"></span>
+                    <span class="indicator" data-step="2"></span>
+                    <span class="indicator" data-step="3"></span>
+                    <span class="indicator" data-step="4"></span>
+                    <span class="indicator" data-step="5"></span>
+                </div>
+                <button class="nav-btn next-btn" onclick="nextStep()">Continue →</button>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeTutorial()">Skip Tutorial</button>
+                <button class="btn-primary" onclick="startBuilding()">Start Building Now!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme management
+        let isDark = localStorage.getItem('craft-theme') !== 'light';
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            localStorage.setItem('craft-theme', isDark ? 'dark' : 'light');
+        }
+
+        function toggleTheme() {
+            isDark = !isDark;
+            applyTheme();
+        }
+
+        // Initialize theme
+        applyTheme();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.scroll-reveal');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('revealed');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading animation delay for hero elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        // TUTORIAL DEMO FLOW - Complete Implementation
+        // ═══════════════════════════════════════════════════════════
+        
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        // Tutorial modal functions
+        function openTutorial() {
+            document.getElementById('tutorialModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            currentStep = 1;
+            showStep(1);
+        }
+
+        function closeTutorial() {
+            document.getElementById('tutorialModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Show specific tutorial step with smooth transition
+        function showStep(stepNumber) {
+            if (stepNumber < 1 || stepNumber > totalSteps) return;
+            
+            currentStep = stepNumber;
+            
+            // Hide all steps
+            const steps = document.querySelectorAll('.tutorial-step');
+            steps.forEach(step => {
+                step.classList.remove('active');
+                step.style.display = 'none';
+            });
+            
+            // Show current step with animation
+            const currentStepEl = document.querySelector(`.tutorial-step[data-step="${stepNumber}"]`);
+            if (currentStepEl) {
+                currentStepEl.style.display = 'block';
+                setTimeout(() => {
+                    currentStepEl.classList.add('active');
+                }, 10);
+            }
+            
+            // Update indicators
+            const indicators = document.querySelectorAll('.step-indicators .indicator');
+            indicators.forEach((ind, index) => {
+                if (index + 1 === stepNumber) {
+                    ind.classList.add('active');
+                } else {
+                    ind.classList.remove('active');
+                }
+            });
+            
+            // Update button states
+            updateNavButtons();
+            
+            // Scroll modal to top
+            const modalContent = document.querySelector('.modal-content');
+            if (modalContent) {
+                modalContent.scrollTop = 0;
+            }
+        }
+
+        // Navigate to next step
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            } else {
+                startBuilding();
+            }
+        }
+
+        // Navigate to previous step
+        function prevStep() {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        }
+
+        // Update button enable/disable states
+        function updateNavButtons() {
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            if (prevBtn) {
+                if (currentStep === 1) {
+                    prevBtn.disabled = true;
+                    prevBtn.style.opacity = '0.5';
+                    prevBtn.style.cursor = 'not-allowed';
+                } else {
+                    prevBtn.disabled = false;
+                    prevBtn.style.opacity = '1';
+                    prevBtn.style.cursor = 'pointer';
+                }
+            }
+            
+            if (nextBtn) {
+                if (currentStep === totalSteps) {
+                    nextBtn.textContent = 'Start Building! 🚀';
+                    nextBtn.style.background = 'var(--accent)';
+                    nextBtn.style.color = 'white';
+                } else {
+                    nextBtn.textContent = 'Continue →';
+                    nextBtn.style.background = '';
+                    nextBtn.style.color = '';
+                }
+            }
+        }
+
+        // Start building - redirect to builder
+        function startBuilding() {
+            sessionStorage.setItem('tutorialCompleted', 'true');
+            window.location.href = 'index.html';
+        }
+
+        // Step indicator click navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const indicators = document.querySelectorAll('.step-indicators .indicator');
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    const step = parseInt(this.getAttribute('data-step'));
+                    showStep(step);
+                });
+            });
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('tutorialModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTutorial();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('tutorialModal').style.display === 'flex') {
+                closeTutorial();
+            }
+        });
+
+        // Keyboard navigation for tutorial
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('tutorialModal');
+            if (modal.style.display === 'flex') {
+                if (e.key === 'ArrowRight') {
+                    nextStep();
+                } else if (e.key === 'ArrowLeft') {
+                    prevStep();
+                }
+            }
+        });
+
+        // Show tutorial on loading if first visit
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user has already seen the tutorial or has builder history
+            const firstVisit = !localStorage.getItem('craft-visited');
+            const tutorialDismissed = localStorage.getItem('tutorial-dismissed');
+            
+            if (firstVisit && !tutorialDismissed) {
+                localStorage.setItem('craft-visited', 'true');
+                // Auto-open tutorial after 1 second for first-time users
+                setTimeout(() => {
+                    openTutorial();
+                }, 500);
+            }
+        });
+
+        // Add tutorial dismiss functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Skip Tutorial') {
+                localStorage.setItem('tutorial-dismissed', 'true');
+                closeTutorial();
+            }
+        });
+
+        // Animate mockup components
+        function animateMockups() {
+            const mockups = document.querySelectorAll('.mockup-builder');
+            mockups.forEach((mockup, index) => {
+                const arrowRight = mockup.querySelector('.arrow-right');
+                const dragArrow = mockup.querySelector('.drag-arrow');
+                const clickArrow = mockup.querySelector('.click-arrow');
+                
+                // Animate arrows periodically
+                setInterval(() => {
+                    if (arrowRight) {
+                        arrowRight.style.animation = 'pulse 1s ease-in-out infinite';
+                    }
+                    if (dragArrow) {
+                        dragArrow.style.animation = 'bounce 1s ease-in-out infinite';
+                    }
+                    if (clickArrow) {
+                        clickArrow.style.animation = 'fadeInOut 1.5s ease-in-out infinite';
+                    }
+                }, 1000);
+            });
+        }
+
+        // Add CSS animations for mockups
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 0.6; transform: translateX(0); }
+                50% { opacity: 1; transform: translateX(5px); }
+            }
+            @keyframes bounce {
+                0%, 100% { opacity: 0.6; }
+                50% { opacity: 1; }
+            }
+            @keyframes fadeInOut {
+                0%, 100% { opacity: 0.4; }
+                50% { opacity: 1; }
+            }
+            .tutorial-step {
+                animation: fadeIn 0.3s ease-in;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize mockup animations
+        document.addEventListener('DOMContentLoaded', function() {
+            animateMockups();
+        });
+    </script>
+</body>
+</html>

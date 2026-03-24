@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft — Visual Website Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ TOPBAR ═ -->
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">✦</div>
+    Craft
+  </div>
+
+  <div class="topbar-sep"></div>
+
+  <!-- Device switcher -->
+  <div class="device-group">
+    <button class="dev-btn active" id="btn-desktop" title="Desktop" onclick="setDevice('desktop')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </button>
+    <button class="dev-btn" id="btn-tablet" title="Tablet" onclick="setDevice('tablet')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="18" r=".5" fill="currentColor"/></svg>
+    </button>
+    <button class="dev-btn" id="btn-mobile" title="Mobile" onclick="setDevice('mobile')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <div class="topbar-sep"></div>
+
+  <button class="hist-btn" id="undoBtn" title="Undo (Ctrl+Z)" onclick="histUndo()" disabled>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 7v6h6"/><path d="M3 13C5 8 10 5 15 5a9 9 0 019 9"/></svg>
+  </button>
+  <button class="hist-btn" id="redoBtn" title="Redo (Ctrl+Y)" onclick="histRedo()" disabled>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 7v6h-6"/><path d="M21 13C19 8 14 5 9 5a9 9 0 00-9 9"/></svg>
+  </button>
+
+  <div class="topbar-sep"></div>
+
+  <a href="homepage.html" class="action-btn ghost" style="padding: 0 12px; font-weight: 600; text-decoration: none;">Home</a>
+
+  <div class="topbar-sep"></div>
+
+  <div class="project-name"><strong id="projectTitle">Untitled Project</strong></div>
+
+  <div class="topbar-sep"></div>
+
+  <button class="action-btn ghost" onclick="openPreview()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    Preview
+  </button>
+  <button class="action-btn ghost" onclick="openExport()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Export
+  </button>
+  <button class="action-btn primary" onclick="openPublish()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    Publish
+  </button>
+</header>
+
+<!-- ═══════════════════════════════════════════ WORKSPACE ═ -->
+<div class="workspace">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h3>Components</h3>
+      <div class="search-box">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search..." id="sidebarSearch" oninput="filterCats(this.value)">
+      </div>
+    </div>
+    <ul class="categories-list" id="catList">
+      <li class="cat-item" data-cat="navigation" onclick="openTemplates('navigation')">
+        <div class="cat-icon">🧭</div><span class="cat-label">Navigation</span><span class="cat-count">2</span>
+      </li>
+      <li class="cat-item" data-cat="hero" onclick="openTemplates('hero')">
+        <div class="cat-icon">🚀</div><span class="cat-label">Hero</span><span class="cat-count">3</span>
+      </li>
+      <li class="cat-item" data-cat="features" onclick="openTemplates('features')">
+        <div class="cat-icon">⚡</div><span class="cat-label">Features</span><span class="cat-count">2</span>
+      </li>
+      <li class="cat-item" data-cat="pricing" onclick="openTemplates('pricing')">
+        <div class="cat-icon">💎</div><span class="cat-label">Pricing</span><span class="cat-count">2</span>
+      </li>
+      <li class="cat-item" data-cat="testimonials" onclick="openTemplates('testimonials')">
+        <div class="cat-icon">💬</div><span class="cat-label">Testimonials</span><span class="cat-count">1</span>
+      </li>
+      <li class="cat-item" data-cat="faq" onclick="openTemplates('faq')">
+        <div class="cat-icon">❓</div><span class="cat-label">FAQ</span><span class="cat-count">1</span>
+      </li>
+      <li class="cat-item" data-cat="contact" onclick="openTemplates('contact')">
+        <div class="cat-icon">✉️</div><span class="cat-label">Contact</span><span class="cat-count">1</span>
+      </li>
+      <li class="cat-item" data-cat="cta" onclick="openTemplates('cta')">
+        <div class="cat-icon">🎯</div><span class="cat-label">CTA</span><span class="cat-count">1</span>
+      </li>
+      <li class="cat-item" data-cat="footer" onclick="openTemplates('footer')">
+        <div class="cat-icon">🔻</div><span class="cat-label">Footer</span><span class="cat-count">1</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- CANVAS -->
+  <div class="canvas-area" id="canvasArea"
+    ondragover="onCanvasDragOver(event)"
+    ondrop="onCanvasDrop(event)">
+
+    <div class="canvas-scroll">
+      <div class="canvas-frame" id="canvasFrame">
+        <div class="empty-canvas" id="emptyState">
+          <div class="empty-canvas-icon">✦</div>
+          <h2>Start building your site</h2>
+          <p>Pick a section from the left panel or drag &amp; drop to start.</p>
+          <div class="drop-hint">
+            <span class="drop-hint-chip">Navigation</span>
+            <span class="drop-hint-chip">Hero Section</span>
+            <span class="drop-hint-chip">Features</span>
+            <span class="drop-hint-chip">Pricing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zoom controls -->
+    <div class="zoom-ctrl">
+      <button class="zoom-btn" onclick="adjustZoom(-10)" title="Zoom out">−</button>
+      <div class="zoom-level" id="zoomLabel">100%</div>
+      <button class="zoom-btn" onclick="adjustZoom(+10)" title="Zoom in">+</button>
+      <button class="zoom-btn" onclick="resetZoom()" style="font-size:11px;width:34px;color:var(--muted)">↺ fit</button>
+    </div>
+  </div>
+
+  <!-- TEMPLATES DRAWER -->
+  <div class="templates-drawer" id="templatesDrawer">
+    <div class="drawer-header">
+      <h3 id="drawerTitle">Templates</h3>
+      <button class="close-drawer" onclick="closeTemplates()">×</button>
+    </div>
+    <div class="templates-scroll" id="templatesList"></div>
+  </div>
+
+  <!-- EDIT PANEL -->
+  <div class="edit-panel" id="editPanel">
+    <div class="edit-panel-header">
+      <h3 class="edit-panel-title">✎ Edit Section</h3>
+      <button class="close-drawer" onclick="closeEditPanel()">×</button>
+    </div>
+    <div class="edit-panel-body" id="editPanelBody"></div>
+  </div>
+
+  <!-- RIGHT OUTLINE -->
+  <aside class="outline-panel">
+    <div class="outline-header">
+      <h3>Page Outline</h3>
+    </div>
+    <div class="outline-scroll" id="outlineList">
+      <div class="outline-empty">No sections yet.<br>Add one from the sidebar.</div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- STATUS BAR -->
+<footer class="statusbar">
+  <div class="status-dot"></div>
+  <span id="statusMsg">Ready</span>
+  <div class="status-sep"></div>
+  <span id="sectionCount">0 sections</span>
+  <div class="status-sep"></div>
+  <span id="deviceLabel">Desktop · 1200px</span>
+</footer>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- DRAG GHOST -->
+<div class="dragging-ghost" id="dragGhost" style="display:none"></div>
+
+<!-- EXPORT MODAL -->
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon" style="background:rgba(92,240,178,.12);font-size:18px;">📦</div>
+      <h2>Export Project</h2>
+      <button class="close-drawer" onclick="closeModal('exportModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchTab(this,'html')">HTML</button>
+        <button class="modal-tab" onclick="switchTab(this,'css')">CSS</button>
+        <button class="modal-tab" onclick="switchTab(this,'full')">Full Bundle</button>
+      </div>
+      <div style="position:relative;">
+        <pre class="code-block" id="exportCode"></pre>
+        <button class="copy-code-btn" onclick="copyCode()">Copy</button>
+      </div>
+      <div style="margin-top:14px;color:var(--muted);font-size:12px;line-height:1.6;">
+        Your exported code is clean, semantic HTML5 — no frameworks required.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="action-btn ghost" onclick="closeModal('exportModal')">Cancel</button>
+      <button class="action-btn primary" onclick="downloadHTML()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download HTML
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLISH MODAL -->
+<div class="modal-backdrop" id="publishModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon" style="background:rgba(255,95,60,.12);font-size:18px;">🚀</div>
+      <h2>Publish Your Site</h2>
+      <button class="close-drawer" onclick="closeModal('publishModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.7;">
+        Choose a platform to deploy your website instantly. Your code is ready — just click and go live.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="publish-option" onclick="simulatePublish('Netlify')">
+          <div style="width:36px;height:36px;background:#00ad9f;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;">N</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Netlify</div>
+            <div style="font-size:12px;color:var(--muted);">Deploy in seconds · Free tier available</div>
+          </div>
+          <div style="margin-left:auto;font-size:12px;background:rgba(0,173,159,.12);color:#00ad9f;padding:2px 10px;border-radius:20px;font-weight:600;">Free</div>
+        </div>
+        <div class="publish-option" onclick="simulatePublish('Vercel')">
+          <div style="width:36px;height:36px;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;">▲</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Vercel</div>
+            <div style="font-size:12px;color:var(--muted);">Edge network · Global CDN · Instant deploy</div>
+          </div>
+          <div style="margin-left:auto;font-size:12px;background:rgba(255,255,255,.06);color:var(--muted);padding:2px 10px;border-radius:20px;font-weight:600;">Free</div>
+        </div>
+        <div class="publish-option" onclick="simulatePublish('GitHub Pages')">
+          <div style="width:36px;height:36px;background:#24292e;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">🐙</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">GitHub Pages</div>
+            <div style="font-size:12px;color:var(--muted);">Open source hosting · Free forever</div>
+          </div>
+          <div style="margin-left:auto;font-size:12px;background:rgba(255,255,255,.06);color:var(--muted);padding:2px 10px;border-radius:20px;font-weight:600;">Free</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="action-btn ghost" onclick="closeModal('publishModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal-backdrop" id="previewModal">
+  <div class="modal" style="width:90vw;max-width:1100px;">
+    <div class="modal-header">
+      <div class="modal-icon" style="background:rgba(255,196,77,.12);font-size:18px;">👁</div>
+      <h2>Preview</h2>
+      <button class="close-drawer" onclick="closeModal('previewModal')">×</button>
+    </div>
+    <div style="padding:16px;background:#f0f0f0;border-bottom-left-radius:var(--r-lg);border-bottom-right-radius:var(--r-lg);">
+      <iframe id="previewFrame" style="width:100%;height:70vh;border:none;border-radius:8px;background:#fff;"></iframe>
+    </div>
+  </div>
+</div>
+
+<script src="script (1).js"></script>
+</body>
+</html>
